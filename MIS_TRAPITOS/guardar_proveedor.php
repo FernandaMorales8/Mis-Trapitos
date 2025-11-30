@@ -1,6 +1,6 @@
 <?php
 require 'includes/db.php';
-session_start();
+require 'includes/header.php';
 
 if (!isset($_SESSION['usuario_id'])) {
     header('Location: login.php');

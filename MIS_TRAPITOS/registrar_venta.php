@@ -6,6 +6,7 @@ $error = isset($_GET['error']) ? trim($_GET['error']) : '';
 $totalAnterior = isset($_GET['total']) ? trim($_GET['total']) : '';
 $clienteAnterior = isset($_GET['cliente']) ? trim($_GET['cliente']) : '';
 $empleadoAnterior = isset($_GET['empleado']) ? trim($_GET['empleado']) : '';
+$metodo_pagoAnterior = isset($_GET['metodo_pago']) ? trim($_GET['metodo_pago']) : '';
 
 $clientes = $pdo->query("SELECT id_cliente, nombre FROM Cliente ORDER BY nombre ASC")->fetchAll();
 $empleados = $pdo->query("SELECT id_empleado, nombre FROM Empleado ORDER BY nombre ASC")->fetchAll();
@@ -47,6 +48,17 @@ $empleados = $pdo->query("SELECT id_empleado, nombre FROM Empleado ORDER BY nomb
                 </select>
             </div>
 
+            <div class="form-group">
+                <label class="form-label" for="metodo_pago">Método de pago</label>
+                <select name="metodo_pago" class="form-input" required>
+                    <option value="">Selecciona método de pago...</option>
+                    <option value="Efectivo" <?= $metodo_pagoAnterior == 'Efectivo' ? 'selected' : '' ?>>Efectivo</option>
+                    <option value="Transferencia" <?= $metodo_pagoAnterior == 'Transferencia' ? 'selected' : '' ?>>Transferencia</option>
+                    <option value="Tarjeta" <?= $metodo_pagoAnterior == 'Tarjeta' ? 'selected' : '' ?>>Tarjeta</option>
+                </select>
+            </div>
+
+            
             <div class="form-group">
                 <label class="form-label">Total de la venta (MXN) <span class="required">*</span></label>
                 <input type="number" name="total" step="0.01" min="0" class="form-input" required value="<?= htmlspecialchars($totalAnterior) ?>">

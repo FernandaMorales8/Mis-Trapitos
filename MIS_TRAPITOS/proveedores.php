@@ -27,7 +27,6 @@ $proveedores = $pdo->query("SELECT * FROM Proveedor ORDER BY id_proveedor DESC")
     <div class="table-wrapper">
         <div class="table-header">
             <h2>Listado</h2>
-            <a class="btn" href="agregar_proveedor.php">Nuevo proveedor</a>
         </div>
         <table>
             <thead>

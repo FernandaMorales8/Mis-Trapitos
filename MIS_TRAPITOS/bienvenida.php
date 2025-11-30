@@ -18,7 +18,7 @@
     </ul>
     </nav>
     <h1>Mis trapitos</h1>
-    <p>Esta paguina funcionara como gestor de ventas e inventario de una tienda de ropa. </p>
+    <p>Esta página funcionara como gestor de ventas e inventario de una tienda de ropa. </p>
    
 </body>
 </html>

@@ -1,6 +1,6 @@
 <?php
 require 'includes/db.php';
-session_start();
+require 'includes/header.php';
 
 // Si ya está logueado, enviar al inicio
 if(isset($_SESSION['usuario_id'])) {

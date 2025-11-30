@@ -9,10 +9,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $idCliente = isset($_POST['id_cliente']) && $_POST['id_cliente'] !== '' ? (int) $_POST['id_cliente'] : null;
 $idEmpleado = isset($_POST['id_empleado']) ? (int) $_POST['id_empleado'] : 0;
 $total = isset($_POST['total']) ? trim($_POST['total']) : '';
+$metodo_pago = isset($_POST['metodo_pago']) ? trim($_POST['metodo_pago']) : '';
 
-if ($idEmpleado === 0 || $total === '' || !is_numeric($total)) {
+if ($idEmpleado === 0 || $total === '' || !is_numeric($total) || empty($metodo_pago)) {
     $params = http_build_query([
-        'error' => 'Empleado y total son obligatorios.',
+        'error' => 'Empleado, total y método de pago son obligatorios.',
         'cliente' => $idCliente,
         'empleado' => $idEmpleado,
         'total' => $total
@@ -24,8 +25,8 @@ if ($idEmpleado === 0 || $total === '' || !is_numeric($total)) {
 $totalDecimal = number_format((float)$total, 2, '.', '');
 
 try {
-    $stmt = $pdo->prepare('INSERT INTO Venta (id_cliente, id_empleado, total) VALUES (?, ?, ?)');
-    $stmt->execute([$idCliente, $idEmpleado, $totalDecimal]);
+    $stmt = $pdo->prepare('INSERT INTO Venta (id_cliente, id_empleado, total, metodo_pago) VALUES (?, ?, ?, ?)');
+    $stmt->execute([$idCliente, $idEmpleado, $totalDecimal, $metodo_pago]);
     header('Location: ventas.php?msg=Venta registrada correctamente');
     exit;
 } catch (PDOException $e) {

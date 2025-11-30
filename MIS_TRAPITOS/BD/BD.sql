@@ -70,7 +70,9 @@ CREATE TABLE Venta (
     CONSTRAINT fk_venta_cliente FOREIGN KEY (id_cliente) 
         REFERENCES Cliente(id_cliente) ON DELETE SET NULL,
     CONSTRAINT fk_venta_empleado FOREIGN KEY (id_empleado) 
-        REFERENCES Empleado(id_empleado) ON DELETE RESTRICT
+        REFERENCES Empleado(id_empleado) ON DELETE RESTRICT,
+    metodo_pago VARCHAR(50) NOT NULL
+    
 );
 
 -- 7. Tabla: Detalle_Venta 

@@ -32,7 +32,6 @@ $mensaje = isset($_GET['msg']) ? $_GET['msg'] : '';
     <div class="table-wrapper">
         <div class="table-header">
             <h2>Inventario actual</h2>
-            <a class="btn" href="agregar_producto.php">Nuevo producto</a>
         </div>
         <table>
             <thead>

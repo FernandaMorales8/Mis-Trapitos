@@ -18,7 +18,7 @@ $clientesActivos = $currentPage === 'clientes.php';
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Moda Manager</title>
+    <title>Mis Trapitos</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
